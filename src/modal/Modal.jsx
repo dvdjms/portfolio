@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import styled from 'styled-components';
 import './Modal.css'
 import { ModalBody } from 'react-bootstrap';
-import Arrow from '../assets/images/arrow_right.png';
+import Arrow from '../assets/images/arrow_right.webp';
 import { projects } from '../constants';
 
 const Modal = () => {

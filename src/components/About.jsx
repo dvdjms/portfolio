@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import Portrait from '../assets/images/Portrait2.png';
+import Portrait from '../assets/images/Portrait2.webp';
 import Tilt from 'react-parallax-tilt';
 import { about } from '../constants';
 import { motion } from "framer-motion";
