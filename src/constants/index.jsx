@@ -92,7 +92,7 @@ const navlinks = [
 
 
 const about = [
-   "I am a full-stack software developer with experience building and maintaining production web and mobile applications across frontend, backend, and cloud infrastructure. My work focuses on API-driven architecture, serverless AWS solutions, and cross-platform mobile development.\n\nMost recently, I designed and built Service Capture, a SaaS application available on the Apple App Store and Google Play, created for trades and service professionals to document work, generate PDF reports, and manage proof-of-work records.\n\nPrior to transitioning into software development, I spent over 10 years in accounts and administration and 5 years teaching English abroad. These roles strengthened my communication skills, attention to detail, problem-solving ability, and confidence collaborating with clients and teams in fast-paced environments."
+   "I am a full-stack software developer with experience building and maintaining production web and mobile applications across frontend, backend, and cloud infrastructure. My work focuses on API-driven architecture, serverless AWS solutions, and cross-platform mobile development.\n\nMost recently, I designed and built Service Capture, a SaaS platform for trades and service teams, available on the Apple App Store, Google Play and the web. Now on version 2, it lets teams document work, manage projects, tasks and schedules, and generate PDF reports and proof-of-work records.\n\nPrior to transitioning into software development, I spent over 10 years in accounts and administration and 5 years teaching English abroad. These roles strengthened my communication skills, attention to detail, problem-solving ability, and confidence collaborating with clients and teams in fast-paced environments."
 ]
 
 const experiences = [
@@ -251,16 +251,16 @@ const skills = [
 const projects = [
     {
         title: "Service Capture",
-        subtitle: "Cross-platform SaaS product available on the Apple App Store and Google Play",
-        paragraph: "Job documentation and proof-of-work app designed for trades and service professionals. It enables users to capture photos during appointments, attach them directly to jobs, and generate professional PDF reports that can be shared with clients.",
-        technologies: "React Native / Expo / TypeScript / AWS Serverless",
+        subtitle: "Version 2: a team SaaS platform on iOS, Android and the web",
+        paragraph: "Job documentation platform for trades and service teams. Version 2 adds multi-user companies with roles and invites, projects, tasks and scheduling, offline-first photo capture with annotation, and versioned PDF reports, across mobile and a new web dashboard.",
+        technologies: "React Native / React / TypeScript / AWS Serverless",
         githublink: null,
         website: "https://servicecapture.app",
         modalNumber: 1,
         isVideo: false,
         imageMain: Service,
-        imageOne: ServiceThree, 
-        imageTwo: ServiceTwo,
+        imageOne: ServiceTwo,
+        imageTwo: ServiceThree,
         imageThree: ServiceFour,
     },
     {
