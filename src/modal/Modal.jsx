@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect } from 'react';
 import styled from 'styled-components';
 import './Modal.css'
 import { ModalBody } from 'react-bootstrap';
@@ -6,7 +6,17 @@ import Arrow from '../assets/images/arrow_right.webp';
 import { projects } from '../constants';
 
 const Modal = () => {
-    const videoRef = useRef(null);
+    // Pause a modal's video however it is closed (Close button, Esc or backdrop).
+    // Bootstrap 4 fires its modal events through jQuery, which index.html loads.
+    useEffect(() => {
+        const $ = window.jQuery;
+        if (!$) return;
+        const pauseVideos = (event) => {
+            event.target.querySelectorAll('video').forEach((video) => video.pause());
+        };
+        $(document).on('hide.bs.modal', '.modal', pauseVideos);
+        return () => $(document).off('hide.bs.modal', '.modal', pauseVideos);
+    }, []);
 
     return (
         <> 
@@ -24,7 +34,7 @@ const Modal = () => {
                     <ModalBody as={Modal_Body} className="modal-body">
                         {/* <div className="carousel-inner">
                             <div className="carousel-item active"> */}
-                                <Video controls ref={videoRef}>
+                                <Video controls>
                                     <source src={project.video} type="video/mp4" className="d-block w-100" />
                                 </Video>
                             {/* </div>
@@ -37,9 +47,9 @@ const Modal = () => {
                     {/* Carousel */} 
                     <div id={`carouselCaptions${project.modalNumber}`} className="carousel slide" data-ride="carousel">
                         <ol className="carousel-indicators">
-                            <li data-target="#carouselCaptions" data-slide-to="0" className="active"></li>
-                            <li data-target="#carouselCaptions" data-slide-to="1"></li>
-                            <li data-target="#carouselCaptions" data-slide-to="2"></li>
+                            <li data-target={`#carouselCaptions${project.modalNumber}`} data-slide-to="0" className="active"></li>
+                            <li data-target={`#carouselCaptions${project.modalNumber}`} data-slide-to="1"></li>
+                            <li data-target={`#carouselCaptions${project.modalNumber}`} data-slide-to="2"></li>
                         </ol>
                         <div className="carousel-inner">
                             <div className="carousel-item active">
@@ -68,7 +78,7 @@ const Modal = () => {
 
                 <Footer>
                     <a href={project?.githublink ? project.githublink : project.website } target="_blank" rel="noreferrer"><GitButton>{project?.githublink ?  "Github Repository" : "Visit Website"}</GitButton></a>
-                    <CloseButton type="button" className="btn btn-default" data-dismiss="modal" onClick={() => {if (videoRef.current) {videoRef.current.pause();}}}>Close</CloseButton>
+                    <CloseButton type="button" className="btn btn-default" data-dismiss="modal">Close</CloseButton>
                 </Footer>
                 </div>
                 </ModalSizePosition>

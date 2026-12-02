@@ -2,11 +2,8 @@ import styled from 'styled-components';
 import Portrait from '../assets/images/Portrait2.webp';
 import Tilt from 'react-parallax-tilt';
 import { about } from '../constants';
-import { motion } from "framer-motion";
-import Resume from '../assets/Resume.pdf';
 
 const About = () => {
-
 
     return (
         <>
@@ -27,46 +24,19 @@ const About = () => {
                     </ContainerLocation>
                     <Tilt scale="1.1">
                         <ContainerImage>
-                            {/* <motion.div
-                                initial={{opacity: 0}}
-                                whileInView={{opacity: 1}}  
-                                animate={{
-                                    delay: 2,
-                                    scale: [0, 1.2, 1.2, 1, 1],
-                                    rotate: [360, 0],
-                                    duration: 2,
-                                }}
-                                transition={{type: "spring", stiffness: 30, delay: 0.3,}}
-                                viewport={{ once: true }}
-                            > */}
-                                <Img src={Portrait}></Img>
-                            {/* </motion.div> */}
+                            <Img src={Portrait} alt="Portrait of David James"></Img>
                         </ContainerImage>
                     </Tilt>
-                    <ContainerProfile>     
-                        <Profile>{about}&nbsp; 
-                        {/* <span>
-                            <ResumeLink href = {Resume} target = "_blank">View resume!</ResumeLink>
-                        </span> */}
-                        </Profile>
+                    <ContainerProfile>
+                        <Profile>{about}</Profile>
                     </ContainerProfile>
 
                 </ContainerMain>
-  
+
             </Section>
         </>
     );
 };
-
-
-const ResumeLink = styled.a`
-    color: #E31A6D;
-    &:hover {
-        color: #10c2c9;
-        text-decoration: none;
-    }
-
-`;
 
 
 const Section = styled.section`

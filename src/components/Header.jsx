@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import styled, { keyframes } from 'styled-components';
 import '../modal/Modal.css';
 import { navlinks } from '../constants';
@@ -7,32 +7,36 @@ import { navlinks } from '../constants';
 const Header = () => {
     const [hamburger, setHamburger] = useState(true);
     const [activeIndex, setActiveIndex] = useState(null);
-    const refs = useRef(navlinks.map(() => React.createRef()));
 
-    const measurements = [1, 1.6, 2.6, 3.8, 4.8, 6].map((multiplier) => window.innerHeight * multiplier);
-  
-    const handleScroll = () => {
-      for (let index = 0; index < measurements.length; index++) {
-        const targetMeasurement = measurements[index];
-        const nextMeasurement = measurements[index + 1] || Infinity;
-        const isElementInView = window.innerHeight + window.scrollY >= targetMeasurement &&
-          window.scrollY < nextMeasurement;
-  
-        if (isElementInView) {
-          setActiveIndex(index);
-        };
-      };
-    };
-  
+    // Highlight the nav link for whichever section crosses the middle of the
+    // viewport, measured from the real sections rather than guessed heights.
     useEffect(() => {
-      window.addEventListener('scroll', handleScroll);
-      return () => {
-        window.removeEventListener('scroll', handleScroll);
-      };
-    },);
+        if (!('IntersectionObserver' in window)) return;
+        const sections = navlinks
+            .map((link) => document.getElementById(link.id))
+            .filter(Boolean);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    setActiveIndex(navlinks.findIndex((link) => link.id === entry.target.id));
+                }
+            });
+        }, { rootMargin: '-50% 0px -50% 0px' });
+
+        sections.forEach((section) => observer.observe(section));
+        return () => observer.disconnect();
+    }, []);
 
     const handleHamburger = () => {
         setHamburger(!hamburger);
+    };
+
+    const handleHamburgerKey = (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            handleHamburger();
+        }
     };
 
     return (
@@ -44,10 +48,10 @@ const Header = () => {
         <HeaderTwo>
             <UnorderedList>
                 {navlinks.map((link, index) => (
-                    <List key={link.id} value={`link-${link.id}`} ref={refs}>
-                        <A 
+                    <List key={link.id}>
+                        <A
                             href={`#${link.id}`} id={`link-${link.id}`}
-                            ref={refs.current[index]}
+                            aria-current={activeIndex === index ? 'location' : undefined}
                             style={{ color: activeIndex === index ? '#E31A6D' : '' }}
                             >{link.title}
                         </A>
@@ -63,7 +67,14 @@ const Header = () => {
                 ))}
             </UnorderedList1>
 
-            <HamburgerContainer onClick={handleHamburger}>
+            <HamburgerContainer
+                role="button"
+                tabIndex={0}
+                aria-label="Menu"
+                aria-expanded={!hamburger}
+                onClick={handleHamburger}
+                onKeyDown={handleHamburgerKey}
+            >
                 <Hamburger></Hamburger>
                 <Hamburger></Hamburger>
                 <Hamburger></Hamburger>

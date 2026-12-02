@@ -21,10 +21,10 @@ const Portfolio = () => {
                     {projects.map((project, index) => (
                         <ScrollElement key={index}>
                             <ImageContainer >
-                                <Image className="webImage" alt={`${project.title}-homepage`} src={project.imageMain}></Image>
+                                <Image className="webImage" alt={`${project.title} screenshot`} src={project.imageMain}></Image>
                                 <TitleOfPortfolio>{project.title}</TitleOfPortfolio>
                                 <TechnologiesHeader>{project.technologies}</TechnologiesHeader>
-                                <LearnMoreButton type="button" className="btn btn-info btn-lg" data-toggle="modal" data-target={`#myModal${project.modalNumber}`}>LEARN MORE</LearnMoreButton>
+                                <LearnMoreButton type="button" aria-label={`Learn more about ${project.title}`} className="btn btn-info btn-lg" data-toggle="modal" data-target={`#myModal${project.modalNumber}`}>LEARN MORE</LearnMoreButton>
                             </ImageContainer>
                         </ScrollElement>
                     ))}
@@ -241,7 +241,7 @@ const ImageContainer = styled.div`
     ${Image} {
         opacity: 1;
     };
-    &:hover {
+    &:hover, &:focus-within {
         z-index: 2;
         ${TitleOfPortfolio} {
             display: block;

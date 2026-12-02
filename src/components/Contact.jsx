@@ -1,27 +1,24 @@
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
 import emailjs from '@emailjs/browser';
-// import { motion } from "framer-motion";
 
 const Contact = () => {
 
     const form = useRef();
-    const [emailSent, setEmailSent] = useState(false);
-    const [loading, setLoading] = useState(false)
+    // 'idle' | 'sending' | 'sent' | 'error'
+    const [status, setStatus] = useState('idle');
 
     const sendEmail = (e) => {
         e.preventDefault();
-        setLoading(true);
+        setStatus('sending');
         emailjs.sendForm('service_d2kdr4l', 'template_ehxsiyd', form.current, 'J7wxA5qfiDgak0tca')
-          .then((result) => {
-              console.log(result.text);
-              form.current.reset();
-              setEmailSent(true);
-              setLoading(false)
-          }, (error) => {
-              console.log(error.text);
-          });
-      };
+            .then(() => {
+                form.current.reset();
+                setStatus('sent');
+            }, () => {
+                setStatus('error');
+            });
+    };
 
     return (
         <>
@@ -30,39 +27,47 @@ const Contact = () => {
             <SectionTitle>CONTACT</SectionTitle>
             <Paragraph>Have a question or want to work with me?</Paragraph>
             <Message>
-                {/* <motion.div
-                    animate={{scale: [0, 1]}}
-                    transition={{ type: "spring", stiffness: 30, delay: 0.5 }}
-
-                    whileInView="visible"
-                    // viewport={{ once: true }}
-                > */}
                 <form ref={form} onSubmit={sendEmail}>
-                    <label htmlFor="user_name"></label>
-                    <Input id="user_name" name="user_name" placeholder="Name" type="text" required></Input><br></br>
-                    <label htmlFor="user_email"></label>
-                    <Input id="user_email" name="user_email" placeholder="Email" required type="email" ></Input><br></br>
-                    <label htmlFor="user_message"></label>
-                    <Textarea id="user_message" name="message" size="50" placeholder="Message" type="text"></Textarea><br></br>
-                    <SendButton type="submit">{loading ? "Sending..." : "Send"}</SendButton>
+                    <VisuallyHidden as="label" htmlFor="user_name">Name</VisuallyHidden>
+                    <Input id="user_name" name="user_name" placeholder="Name" type="text" autoComplete="name" required></Input><br></br>
+                    <VisuallyHidden as="label" htmlFor="user_email">Email</VisuallyHidden>
+                    <Input id="user_email" name="user_email" placeholder="Email" type="email" autoComplete="email" required></Input><br></br>
+                    <VisuallyHidden as="label" htmlFor="user_message">Message</VisuallyHidden>
+                    <Textarea id="user_message" name="message" placeholder="Message" required></Textarea><br></br>
+                    <SendButton type="submit" disabled={status === 'sending'}>{status === 'sending' ? "Sending..." : "Send"}</SendButton>
                 </form>
-                {/* </motion.div> */}
             </Message>
-            {emailSent && <EmailSent>Email sent successfully</EmailSent>}
+            <div role="status" aria-live="polite">
+                {status === 'sent' && <StatusMessage>Email sent successfully</StatusMessage>}
+                {status === 'error' && <StatusMessage>Sorry, your message couldn't be sent. Please try again, or reach me on LinkedIn.</StatusMessage>}
+            </div>
         </Section>
         </>
     );
 };
 
-const EmailSent = styled.div`
+const VisuallyHidden = styled.span`
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+`;
+
+const StatusMessage = styled.div`
     color: #F5f5f5;
     background-color: #E31A6D;
     border-radius: 5px;
     min-height: 30px;
     text-align: center;
-    width: 20%;
+    width: fit-content;
+    max-width: 90%;
     margin: auto;
-    padding-top: 3px;
+    padding: 3px 12px;
 `;
 
 
