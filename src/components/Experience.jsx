@@ -13,21 +13,25 @@ const Experience = () => {
             <ExperienceOuterContainer>
                 {experiences.map((experience, index) => (
                     <motion.div
-                        key={index}
-                        initial={{opacity: 0, y: 100}}   
+                        key={experience.title}
+                        initial={{opacity: 0, y: 100}}
                         transition={{ type: "spring", stiffness: 20, delay: index * 0.2 }}
                         viewport={{ once: true }}
                         whileInView={{opacity: 1, y: 0}}
                     >
-                        <Tilt glareEnable={true}>
+                        {/* height: 100% lets every card in a row match the tallest */}
+                        <Tilt glareEnable={true} style={{ height: '100%' }}>
                             <ExperienceInnerContainer>
                                 <H6>{experience.title}</H6>
+                                {experience.period && <Period>{experience.period}</Period>}
                                 <LineBreak></LineBreak>
                                 <Paragraph>{experience.description}</Paragraph>
-                                <Transferable>Transferable skills...</Transferable>
-                                    {experience.skills.map((skill, index) => (
-                                        <SkillTitle key={`skill-${index}`}>{skill}</SkillTitle>
+                                <Transferable>{experience.label ?? 'Transferable skills'}</Transferable>
+                                <SkillList>
+                                    {experience.skills.map((skill) => (
+                                        <SkillTitle key={skill}>{skill}</SkillTitle>
                                     ))}
+                                </SkillList>
                             </ExperienceInnerContainer>
                         </Tilt>
                     </motion.div>
@@ -41,30 +45,27 @@ const Experience = () => {
 
 
 const H6 = styled.h6`
-    height: 20px;
+    margin: 0 10px;
 `;
 
+const Period = styled.p`
+    color: #6b6b80;
+    font-size: 12px;
+    margin: 6px 10px 0;
+`;
+
+// Heights follow the content, so longer cards don't overflow.
 const Section = styled.section`
-    height: 100%;
     border-bottom: solid #e8e8ea;
     text-align: center;
     padding-top: 80px;
-    @media (max-width: 676px) {
-        height: 245vh;
-    };
-    @media (max-width: 468px) {
-        height: 220vh;
-    };
-    @media (max-width: 320px) {
-        height: 240vh;
-    };
+    padding-bottom: 1px;
 `;
 
 const ExperienceOuterContainer = styled.div`
     margin: auto;
     margin-top: 10vh;
     margin-bottom: 20vh;
-    height: 100%;
     width: 70%;
     justify-content: center;
     display: grid;
@@ -84,7 +85,6 @@ const ExperienceOuterContainer = styled.div`
         width: 40%;
     };
     @media (max-width: 678px) {
-        height: 88%;
         width: 50%;
     };
     @media (max-width: 578px) {
@@ -96,24 +96,30 @@ const ExperienceOuterContainer = styled.div`
 `;
 
 const ExperienceInnerContainer = styled.div`
-    height: 420px;
+    height: 100%;
+    min-height: 420px;
     width: 100%;
     border: solid #05A1A7 3px;
     border-radius: 5px;
-    padding-top: 18px;
+    padding: 18px 0 12px;
     @media (max-width: 976px) {
-        height: 60vh;
         font-size: 12px;
+    };
+    @media (max-width: 778px) {
+        min-height: 0;
     };
     @media (max-width: 578px) {
         width: 95%;
     };
     @media (max-width: 368px) {
-        height: 380px;
         width: 100%;
     };
 `;
 
+const SkillList = styled.ul`
+    padding: 0 10px;
+    margin: 0;
+`;
 
 const SkillTitle = styled.li`
     list-style: none;
@@ -121,7 +127,7 @@ const SkillTitle = styled.li`
 `;
 
 const Paragraph = styled.p`
-    height: 90px;
+    min-height: 90px;
     margin-left: .5vw;
     margin-right: .5vw;
     margin-top: 2vh;
@@ -146,8 +152,9 @@ const Transferable = styled.div`
     border-top-right-radius: 15px;
     border-bottom-right-radius: 15px;
     margin-bottom: 3vh;
-    height: 4vh;
-    width: 180px;
+    min-height: 4vh;
+    width: fit-content;
+    padding: 3px 18px 3px 12px;
 `;
 
 

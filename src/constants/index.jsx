@@ -97,38 +97,43 @@ const about = [
    "I am a full-stack software developer with experience building and maintaining production web and mobile applications across frontend, backend, and cloud infrastructure. My work focuses on API-driven architecture, serverless AWS solutions, and cross-platform mobile development.\n\nMost recently, I designed and built Service Capture, a SaaS platform for trades and service teams, available on the Apple App Store, Google Play and the web. Now on version 2, it lets teams document work, manage projects, tasks and schedules, and generate PDF reports and proof-of-work records.\n\nPrior to transitioning into software development, I spent over 10 years in accounts and administration and 5 years teaching English abroad. These roles strengthened my communication skills, attention to detail, problem-solving ability, and confidence collaborating with clients and teams in fast-paced environments."
 ]
 
+// `label` heads each card's list; it defaults to "Transferable skills".
+// `period` is an optional line under the title (e.g. the company).
 const experiences = [
 {
-    title: 'Software Developer',
-    description: "Professional, freelance, and volunteer software development experience across web, mobile, and cloud-based systems.",
+    title: 'Founder & Full-Stack Developer',
+    description: "Designed, built and launched Service Capture, a SaaS platform for trades and service teams on iOS, Android and the web, now on version 2. Plus freelance and volunteer work, including Scottish Tech Army.",
+    label: 'Key achievements',
     skills: [
-        "TypeScript & JavaScript",
-        "React & React Native",
-        "API integrations & automation",
-        "AWS serverless architecture",
-        "Agile collaboration & problem solving",
+        "Shipped to App Store, Google Play & web",
+        "Team accounts, roles & Stripe billing",
+        "Serverless AWS backend built with CDK",
+        "Offline-first capture & PDF reports",
+        "Owned UX, build, release & support",
     ]
 },
     {
         title: 'English Language Instructor',
-        description: "Over 5 years teaching English as second language in South Korea, Vietnam, and online.",
+        description: "Over 5 years teaching English as a second language in South Korea, Vietnam and online, planning and delivering lessons for a wide range of learners and adapting to new schools, cultures and teams.",
         skills: [
+            "Explaining complex ideas clearly",
             "Interpersonal communication",
-            "PowerPoint presentations",
+            "Presentations & public speaking",
             "Planning & organising",
             "Leadership",
-            "Relationship building",
+            "Adapting to new cultures & teams",
         ]
     },
     {
         title: 'Accounts and Administration',
-        description: "10+ years working within accounting departments across variety of sectors.",
+        description: "10+ years working within accounting departments across a variety of sectors, handling day-to-day finance and administration and finding ways to make routine processes faster and more accurate.",
         skills: [
-            "Attention to detail",
-            "Problem solving & Analysis",
-            "Teamwork & independent work",
+            "Attention to detail & accuracy",
+            "Problem solving & analysis",
             "Streamlining workflows",
             "Strong Excel & reporting",
+            "Working to tight deadlines",
+            "Teamwork & independent work",
         ]
     },
 ]
