@@ -38,6 +38,7 @@ import Flask from '../assets/techImages/flask.png';
 import Git from '../assets/techImages/git.png';
 import GitHub from '../assets/techImages/github.png';
 import JavaScript from '../assets/techImages/javascript.png';
+import ClaudeCode from '../assets/techImages/claudecode.svg';
 import Jest from '../assets/techImages/jest.svg';
 import Mongo from '../assets/techImages/mongodb.png';
 import Nodejs from '../assets/techImages/nodejs.png';
@@ -166,12 +167,13 @@ const skills = [
         ],
     },
     {
-        title: "Testing & Tooling",
+        title: "Tooling & AI",
         skills: [
             { name: "Jest", icon: Jest },
             { name: "Vitest", icon: Vitest },
             { name: "Git", icon: Git },
             { name: "GitHub", icon: GitHub },
+            { name: "Claude Code", icon: ClaudeCode },
         ],
     },
     {
