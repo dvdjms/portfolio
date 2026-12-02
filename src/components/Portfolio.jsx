@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styled, { keyframes }  from 'styled-components';
 import Modal from '../modal/Modal';
 import { projects } from '../constants';
@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import SectionTitle from './SectionTitle';
 
 const Portfolio = () => {
+    const [openProject, setOpenProject] = useState(null);
 
     return (
         <Section id="portfolio">
@@ -24,12 +25,12 @@ const Portfolio = () => {
                                 <Image className="webImage" alt={`${project.title} screenshot`} src={project.imageMain}></Image>
                                 <TitleOfPortfolio>{project.title}</TitleOfPortfolio>
                                 <TechnologiesHeader>{project.technologies}</TechnologiesHeader>
-                                <LearnMoreButton type="button" aria-label={`Learn more about ${project.title}`} className="btn btn-info btn-lg" data-toggle="modal" data-target={`#myModal${project.modalNumber}`}>LEARN MORE</LearnMoreButton>
+                                <LearnMoreButton type="button" aria-label={`Learn more about ${project.title}`} className="btn btn-info btn-lg" onClick={() => setOpenProject(project)}>LEARN MORE</LearnMoreButton>
                             </ImageContainer>
                         </ScrollElement>
                     ))}
                 </ScrollContainer>
-                <Modal></Modal>
+                {openProject && <Modal project={openProject} onClose={() => setOpenProject(null)} />}
             </motion.div>
         </Section>
     );

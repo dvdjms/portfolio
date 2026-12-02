@@ -5,17 +5,10 @@ import { motion } from "framer-motion";
 
 export const SectionTitle = ({value, titleDirection, lineDirection}) => {
 
-    let title_direction = 0;
-    let line_direction = 0;
-
-    if (window.innerWidth < 500) {
-        title_direction = titleDirection / 2;
-        line_direction = lineDirection / 2;
-    }
-    else {
-        title_direction = titleDirection;
-        line_direction = lineDirection;
-    };
+    // Shorter slide-in distance on small screens.
+    const scale = window.innerWidth < 500 ? 0.5 : 1;
+    const title_direction = titleDirection * scale;
+    const line_direction = lineDirection * scale;
 
     return (
         <>
