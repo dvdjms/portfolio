@@ -1,15 +1,13 @@
 {
   "files": {
     "main.css": "/static/css/main.468713da.css",
-    "main.js": "/static/js/main.459c460a.js",
+    "main.js": "/static/js/main.4887b0f2.js",
     "static/js/787.7da95b79.chunk.js": "/static/js/787.7da95b79.chunk.js",
     "static/media/LearnScotland.mp4": "/static/media/LearnScotland.7a0c58ee9f1989433b0d.mp4",
     "static/media/RecipeAI.mp4": "/static/media/RecipeAI.6b8193ed0dc0be06b64f.mp4",
-    "static/media/bootstrap.png": "/static/media/bootstrap.71e51b8bd8737131c53d.png",
     "static/media/ArtGhettoMain.webp": "/static/media/ArtGhettoMain.0ab767359b21563883d9.webp",
     "static/media/LearnScotland.webp": "/static/media/LearnScotland.667af8ff82f8f0d97dd1.webp",
     "static/media/flask.png": "/static/media/flask.c28b7e345fba2b78d1dd.png",
-    "static/media/styledcomponents.png": "/static/media/styledcomponents.91057b06174e24f79475.png",
     "static/media/ArtGhetto_2.webp": "/static/media/ArtGhetto_2.42aaef8f43fe52268882.webp",
     "static/media/react.webp": "/static/media/react.367e648201e25ccfcaa0.webp",
     "static/media/map3.webp": "/static/media/map3.ff40e3614ebd1082db22.webp",
@@ -37,7 +35,6 @@
     "static/media/aspnet.png": "/static/media/aspnet.f795f165252f68f4ec13.png",
     "static/media/csharp.png": "/static/media/csharp.509c1a4773a41d73a664.png",
     "static/media/awslambda.png": "/static/media/awslambda.eee58ca93c5c642bd5ef.png",
-    "static/media/java.png": "/static/media/java.78093bff5a0d3a503a2d.png",
     "static/media/awscdk.png": "/static/media/awscdk.b140ac2be8a64ddd37f1.png",
     "static/media/WeatherwiseFavs.webp": "/static/media/WeatherwiseFavs.8a2286b138896024af16.webp",
     "static/media/watchlistmovie.webp": "/static/media/watchlistmovie.f87f2743ea5926bf884e.webp",
@@ -45,21 +42,27 @@
     "static/media/github.png": "/static/media/github.689c5b742a4c0945de79.png",
     "static/media/awsdynamodb.png": "/static/media/awsdynamodb.fc665d2753c94744d5a5.png",
     "static/media/CodeClan-Logo-Blue.webp": "/static/media/CodeClan-Logo-Blue.265c854da076c5a4d453.webp",
-    "static/media/npm.png": "/static/media/npm.fd1b6528a0943ca467c7.png",
     "static/media/watchlistdirector.webp": "/static/media/watchlistdirector.8c93e0d6f0c9e35b06fa.webp",
     "static/media/awsgateway.png": "/static/media/awsgateway.7f3b762bd5c99fe2f3c8.png",
     "static/media/python.png": "/static/media/python.a13f3d6127e3c1dfe416.png",
-    "static/media/springboot.png": "/static/media/springboot.ec44fdc3f6d962fb8e3f.png",
     "static/media/arrow_right.webp": "/static/media/arrow_right.3552c8609e047da1985e.webp",
     "static/media/CS50.webp": "/static/media/CS50.4f61c1fa6211c9cb7ee8.webp",
+    "static/media/awssqs.svg": "/static/media/awssqs.75246ff22c68ec845238fe830eb04227.svg",
+    "static/media/awscognito.svg": "/static/media/awscognito.7e1dd0234b921c9497aa63e9c56359dd.svg",
+    "static/media/awscloudfront.svg": "/static/media/awscloudfront.38868668e948f50e464ccbd4192d3a03.svg",
+    "static/media/jest.svg": "/static/media/jest.5e94da4191c73214d5c5f10b6f811ddb.svg",
+    "static/media/awss3.svg": "/static/media/awss3.216e7c90a358ef0ce1f392dba035a034.svg",
     "index.html": "/index.html",
     "static/media/threejs.svg": "/static/media/threejs.34d1dab4caddf9c51437e9bafd282582.svg",
+    "static/media/stripe.svg": "/static/media/stripe.5bc7e11ce567a53084e950c15e9b3a3b.svg",
+    "static/media/vite.svg": "/static/media/vite.e95fd4fe7f30c05e01aa5127d81f5229.svg",
+    "static/media/vitest.svg": "/static/media/vitest.1ca572aca7405cab7a2f8f4b942e41f0.svg",
     "main.468713da.css.map": "/static/css/main.468713da.css.map",
-    "main.459c460a.js.map": "/static/js/main.459c460a.js.map",
+    "main.4887b0f2.js.map": "/static/js/main.4887b0f2.js.map",
     "787.7da95b79.chunk.js.map": "/static/js/787.7da95b79.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.468713da.css",
-    "static/js/main.459c460a.js"
+    "static/js/main.4887b0f2.js"
   ]
 }
