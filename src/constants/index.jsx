@@ -31,36 +31,37 @@ import LearnScotlandVideo from '../assets/videos/LearnScotland.mp4';
 import RecipeAIVideo from '../assets/videos/RecipeAI.mp4';
 // technology icons
 import ASPnet from '../assets/techImages/aspnet.png';
-import Bootstrap from '../assets/techImages/bootstrap.png';
 import CSharp from '../assets/techImages/csharp.png';
-// import CSS from '../assets/techImages/css.png';
 import Expo from '../assets/techImages/expo.png';
 import Django from '../assets/techImages/django.png';
 import Flask from '../assets/techImages/flask.png';
 import Git from '../assets/techImages/git.png';
 import GitHub from '../assets/techImages/github.png';
-// import HTML from '../assets/techImages/html.png';
-import Java from '../assets/techImages/java.png';
 import JavaScript from '../assets/techImages/javascript.png';
+import Jest from '../assets/techImages/jest.svg';
 import Mongo from '../assets/techImages/mongodb.png';
 import Nodejs from '../assets/techImages/nodejs.png';
-import NPM from '../assets/techImages/npm.png';
 import PostgreSQL from '../assets/techImages/postgresql.png';
 import Python from '../assets/techImages/python.png';
-// import Reactjs from '../assets/techImages/reactjs.png';
 import Reactjs from '../assets/techImages/react.webp';
 import ReactNative from '../assets/techImages/reactnative.png';
-import SpringBoot from '../assets/techImages/springboot.png';
-import StyledComponents from '../assets/techImages/styledcomponents.png';
+import Stripe from '../assets/techImages/stripe.svg';
+import Tailwind from '../assets/techImages/tailwind.png';
 import Threejs from '../assets/techImages/threejs.svg';
 import TypeScript from '../assets/techImages/typescript.png';
-import Lambda from '../assets/techImages/awslambda.png';
+import Vite from '../assets/techImages/vite.svg';
+import Vitest from '../assets/techImages/vitest.svg';
+import CDK from '../assets/techImages/awscdk.png';
+import CloudFront from '../assets/techImages/awscloudfront.svg';
+import Cognito from '../assets/techImages/awscognito.svg';
 import Dynamo from '../assets/techImages/awsdynamodb.png';
+import EventBridge from '../assets/techImages/awseventbridge.png';
 import Gateway from '../assets/techImages/awsgateway.png';
 import IAM from '../assets/techImages/awsiam.png';
-import CDK from '../assets/techImages/awscdk.png';
-import EventBridge from '../assets/techImages/awseventbridge.png';
+import Lambda from '../assets/techImages/awslambda.png';
+import S3 from '../assets/techImages/awss3.svg';
 import SES from '../assets/techImages/awsses.png';
+import SQS from '../assets/techImages/awssqs.svg';
 
 
 const navlinks = [
@@ -131,122 +132,63 @@ const experiences = [
     },
 ]
 
+// Skills grouped for the Skills section. `featured: false` gives the
+// group a lighter heading, for the "also worked with" row.
 const skills = [
     {
-        name: "TypeScript",
-        icon: TypeScript
-    },
-     {
-        name: "React Native",
-        icon: ReactNative
-    },
-    {
-        name: "Expo",
-        icon: Expo
-    },
-    {
-        name: "React JS",
-        icon: Reactjs
+        title: "Frontend & Mobile",
+        skills: [
+            { name: "TypeScript", icon: TypeScript },
+            { name: "JavaScript", icon: JavaScript },
+            { name: "React", icon: Reactjs },
+            { name: "React Native", icon: ReactNative },
+            { name: "Expo", icon: Expo },
+            { name: "Tailwind CSS", icon: Tailwind },
+            { name: "Vite", icon: Vite },
+        ],
     },
     {
-        name: "JavaScript",
-        icon: JavaScript
+        title: "Backend & Cloud",
+        skills: [
+            { name: "Node.js", icon: Nodejs },
+            { name: "AWS Lambda", icon: Lambda },
+            { name: "API Gateway", icon: Gateway },
+            { name: "DynamoDB", icon: Dynamo },
+            { name: "Cognito", icon: Cognito },
+            { name: "S3", icon: S3 },
+            { name: "CloudFront", icon: CloudFront },
+            { name: "SQS", icon: SQS },
+            { name: "SES", icon: SES },
+            { name: "EventBridge", icon: EventBridge },
+            { name: "IAM", icon: IAM },
+            { name: "AWS CDK", icon: CDK },
+            { name: "Stripe", icon: Stripe },
+        ],
     },
     {
-        name: "Node JS",
-        icon: Nodejs
-    },
-        {
-        name: "AWS Lambda",
-        icon: Lambda
-    },
-    {
-        name: "AWS DynamoDB",
-        icon: Dynamo
+        title: "Testing & Tooling",
+        skills: [
+            { name: "Jest", icon: Jest },
+            { name: "Vitest", icon: Vitest },
+            { name: "Git", icon: Git },
+            { name: "GitHub", icon: GitHub },
+        ],
     },
     {
-        name: "AWS API Gateway",
-        icon: Gateway
+        title: "Also worked with",
+        featured: false,
+        skills: [
+            { name: "Python", icon: Python },
+            { name: "Django", icon: Django },
+            { name: "Flask", icon: Flask },
+            { name: "C#", icon: CSharp },
+            { name: "ASP.NET", icon: ASPnet },
+            { name: "PostgreSQL", icon: PostgreSQL },
+            { name: "MongoDB", icon: Mongo },
+            { name: "Three.js", icon: Threejs },
+        ],
     },
-    {
-        name: "AWS IAM",
-        icon: IAM
-    },
-    {
-        name: "AWS CDK",
-        icon: CDK
-    },
-    {
-        name: "AWS EventBridge",
-        icon: EventBridge
-    },
-    {
-        name: "AWS SES",
-        icon: SES
-    },
-
-    {
-        name: "Python",
-        icon: Python
-    },
-    {
-        name: "Java",
-        icon: Java
-    },
-    {
-        name: "C#",
-        icon: CSharp
-    },
-    {
-        name: "Django",
-        icon: Django
-    },
-    {
-        name: "Flask",
-        icon: Flask
-    },
-    {
-        name: "Spring Boot",
-        icon: SpringBoot
-    },
-    {
-        name: "ASP.NET",
-        icon: ASPnet
-    },
-    {
-        name: "Threejs",
-        icon: Threejs
-    },
-    {
-        name: "PostgreSQL",
-        icon: PostgreSQL
-    },
-    {
-        name: "MongoDB",
-        icon: Mongo
-    },
-    {
-        name: "Styled-Components",
-        icon: StyledComponents
-    },
-    {
-        name: "Bootstrap",
-        icon: Bootstrap
-    },
-    {
-        name: "npm",
-        icon: NPM
-    },
-    {
-        name: "Git",
-        icon: Git
-    },
-    {
-        name: "GitHub",
-        icon: GitHub
-    },
-
-]
+];
 
 const projects = [
     {
